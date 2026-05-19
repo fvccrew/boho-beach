@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Boho Beach, Cavalaire-sur-Mer</title>
+    <meta name="description" content="Contactez le Boho Beach à Cavalaire-sur-Mer. Réservations par téléphone, adresse, horaires et accès.">
+    <link rel="icon" type="image/webp" href="assets/img/logo.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/contact.css">
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header header--solid" id="header">
+        <div class="header__inner">
+            <a href="index.html" class="header__logo">
+                <img src="assets/img/logo.webp" alt="Boho Beach">
+            </a>
+            <nav class="nav">
+                <a href="index.html" class="nav__link">Accueil</a>
+                <a href="restaurant.html" class="nav__link">Restaurant</a>
+                <a href="plage.html" class="nav__link">Plage</a>
+                <a href="contact.html" class="nav__link nav__link--active">Contact</a>
+            </nav>
+            <button class="burger" id="burger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== MENU MOBILE ===== -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html" class="mobile-menu__link">Accueil</a>
+        <a href="restaurant.html" class="mobile-menu__link">Restaurant</a>
+        <a href="plage.html" class="mobile-menu__link">Plage</a>
+        <a href="contact.html" class="mobile-menu__link">Contact</a>
+    </div>
+
+    <!-- ===== HERO PAGE ===== -->
+    <section class="page-hero">
+        <div class="page-hero__content">
+            <p class="page-hero__eyebrow">Contact</p>
+            <h1 class="page-hero__title">
+                <span class="hero__line"><span class="hero__line-inner">À très <em>bientôt</em></span></span>
+            </h1>
+            <p class="page-hero__sub">Une table, un transat, une privatisation, une question. Nous sommes là pour vous accueillir.</p>
+        </div>
+    </section>
+
+    <!-- ===== COORDONNÉES ===== -->
+    <section class="contact-info">
+        <div class="container">
+            <div class="contact-info__head" data-fade>
+                <p class="eyebrow">Nous joindre</p>
+                <h2 class="h2 h2--center" data-split>Comment nous <em>contacter</em></h2>
+            </div>
+
+            <div class="contact-info__grid">
+                <a href="tel:+33768482868" class="contact-card contact-card--featured" data-fade>
+                    <div class="contact-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                    </div>
+                    <p class="contact-card__label">Réservation</p>
+                    <p class="contact-card__value">07 68 48 28 68</p>
+                    <p class="contact-card__note">Uniquement par téléphone</p>
+                </a>
+
+                <a href="mailto:contact@bohobeach.fr" class="contact-card" data-fade>
+                    <div class="contact-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                    </div>
+                    <p class="contact-card__label">Email</p>
+                    <p class="contact-card__value">contact@bohobeach.fr</p>
+                    <p class="contact-card__note">Questions &amp; privatisations</p>
+                </a>
+
+                <div class="contact-card" data-fade>
+                    <div class="contact-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                            <path d="M12 22s-8-7-8-13a8 8 0 0 1 16 0c0 6-8 13-8 13z"/>
+                            <circle cx="12" cy="9" r="2.5"/>
+                        </svg>
+                    </div>
+                    <p class="contact-card__label">Adresse</p>
+                    <p class="contact-card__value">Allée des Anthémis</p>
+                    <p class="contact-card__note">83240 Cavalaire-sur-Mer</p>
+                </div>
+
+                <div class="contact-card" data-fade>
+                    <div class="contact-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 7v5l3 2"/>
+                        </svg>
+                    </div>
+                    <p class="contact-card__label">Horaires</p>
+                    <p class="contact-card__value">9h &mdash; 19h</p>
+                    <p class="contact-card__note">D'avril à octobre</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VENIR NOUS VOIR ===== -->
+    <section class="section section--alt">
+        <div class="container">
+            <div class="grid">
+                <div class="grid__text" data-fade>
+                    <p class="eyebrow">Venir nous voir</p>
+                    <h2 class="h2" data-split>Une parenthèse à <em>2 pas</em> de Saint-Tropez</h2>
+                    <p class="lead">Nichés sur la plage de Cavalaire, à quelques minutes de Ramatuelle et Saint-Tropez, nous sommes facilement accessibles en voiture comme en bateau.</p>
+                    <p>Parking à proximité, accès direct depuis la plage. Privatisation possible pour vos événements privés ou professionnels.</p>
+                    <a href="tel:+33768482868" class="link-arrow">07 68 48 28 68 <span>&rarr;</span></a>
+                </div>
+                <div class="grid__media" data-fade>
+                    <img src="assets/img/cocktail-mer.webp" alt="Cocktail face à la mer">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRIVATISATION ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="grid grid--reverse">
+                <div class="grid__media" data-fade>
+                    <img src="assets/img/huile-olive.webp" alt="Huile d'olive Boho Beach">
+                </div>
+                <div class="grid__text" data-fade>
+                    <p class="eyebrow">Privatisation</p>
+                    <h2 class="h2" data-split>Un lieu <em>unique</em> pour vos événements</h2>
+                    <p class="lead">Anniversaire, mariage, événement professionnel, séminaire : le Boho Beach se privatise pour faire de votre moment un souvenir inoubliable.</p>
+                    <p>Notre équipe vous accompagne dans l'organisation de A à Z. Contactez-nous pour étudier votre projet.</p>
+                    <a href="mailto:contact@bohobeach.fr" class="link-arrow">contact@bohobeach.fr <span>&rarr;</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CARTE ===== -->
+    <section class="map-section">
+        <div class="map-section__head" data-fade>
+            <p class="eyebrow">Localisation</p>
+            <h2 class="h2 h2--center" data-split>Nous <em>trouver</em></h2>
+        </div>
+        <div class="map-wrap" data-fade>
+            <iframe
+                src="https://maps.google.com/maps?q=All%C3%A9e%20des%20Anth%C3%A9mis%2C%2083240%20Cavalaire-sur-Mer&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                width="100%"
+                height="500"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__brand">
+                    <img src="assets/img/logo.webp" alt="Boho Beach" class="footer__logo">
+                    <p>Plage privée &middot; Restaurant<br>Cavalaire-sur-Mer</p>
+                </div>
+                <div class="footer__col">
+                    <h4>Navigation</h4>
+                    <a href="index.html">Accueil</a>
+                    <a href="restaurant.html">Restaurant</a>
+                    <a href="plage.html">Plage</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer__col">
+                    <h4>Contact</h4>
+                    <a href="tel:+33768482868">07 68 48 28 68</a>
+                    <a href="mailto:contact@bohobeach.fr">contact@bohobeach.fr</a>
+                    <p>Allée des Anthémis<br>83240 Cavalaire-sur-Mer</p>
+                </div>
+                <div class="footer__col">
+                    <h4>Saison</h4>
+                    <p>Ouvert d'avril à octobre<br>Tous les jours, 9h &mdash; 19h</p>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; <span id="year"></span> Boho Beach. Tous droits réservés.</p>
+                <p>Site réalisé par <a href="https://weboost-studio.fr" target="_blank" rel="noopener">Weboost Studio</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="assets/js/smooth-scroll.js"></script>
+    <script src="assets/js/contact.js"></script>
+</body>
+</html>

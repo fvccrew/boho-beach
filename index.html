@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boho Beach — Plage privée à Cavalaire-sur-Mer</title>
+    <meta name="description" content="Boho Beach, plage privée à Cavalaire-sur-Mer. Restaurant méditerranéen, transats face à la mer, ambiance bohème chic dans le Golfe de Saint-Tropez.">
+    <link rel="icon" type="image/webp" href="assets/img/logo.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/index.css">
+</head>
+<body>
+
+    <!-- ===== INTRO ===== -->
+    <div class="intro" id="intro">
+        <video class="intro__video" id="introVideo" autoplay muted playsinline preload="auto">
+            <source src="assets/video/intro.mp4" type="video/mp4">
+        </video>
+        <div class="intro__overlay"></div>
+        <div class="intro__inner">
+            <img src="assets/img/logo.webp" alt="Boho Beach" class="intro__logo">
+            <div class="intro__line"></div>
+            <h2 class="intro__title">
+                <span class="intro__letter">B</span><span class="intro__letter">O</span><span class="intro__letter">H</span><span class="intro__letter">O</span><span class="intro__letter intro__letter--space">&nbsp;</span><span class="intro__letter">B</span><span class="intro__letter">E</span><span class="intro__letter">A</span><span class="intro__letter">C</span><span class="intro__letter">H</span>
+            </h2>
+            <p class="intro__tagline">Plage privée &middot; Cavalaire-sur-Mer</p>
+        </div>
+        <div class="intro__shutter intro__shutter--top"></div>
+        <div class="intro__shutter intro__shutter--bottom"></div>
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+        <div class="header__inner">
+            <a href="index.html" class="header__logo">
+                <img src="assets/img/logo.webp" alt="Boho Beach">
+            </a>
+            <nav class="nav">
+                <a href="index.html" class="nav__link nav__link--active">Accueil</a>
+                <a href="restaurant.html" class="nav__link">Restaurant</a>
+                <a href="plage.html" class="nav__link">Plage</a>
+                <a href="contact.html" class="nav__link">Contact</a>
+            </nav>
+            <button class="burger" id="burger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== MENU MOBILE ===== -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html" class="mobile-menu__link">Accueil</a>
+        <a href="restaurant.html" class="mobile-menu__link">Restaurant</a>
+        <a href="plage.html" class="mobile-menu__link">Plage</a>
+        <a href="contact.html" class="mobile-menu__link">Contact</a>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="hero__bg" style="background-image: url('assets/img/hero-pergola.webp');"></div>
+        <div class="hero__overlay"></div>
+        <div class="hero__content">
+            <p class="hero__eyebrow">Plage privée &middot; Cavalaire-sur-Mer</p>
+            <h1 class="hero__title">
+                <span class="hero__line"><span class="hero__line-inner">Là où la Méditerranée</span></span>
+                <span class="hero__line"><span class="hero__line-inner"><em>se savoure</em></span></span>
+            </h1>
+            <p class="hero__sub">Cuisine méditerranéenne, transats face à la mer et ambiance bohème chic dans le Golfe de Saint-Tropez.</p>
+            <div class="hero__cta">
+                <a href="contact.html" class="btn btn--primary">Réserver une table</a>
+            </div>
+        </div>
+        <div class="hero__scroll">
+            <span>Découvrir</span>
+            <div class="hero__scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ===== INTRO TEXTE ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="grid">
+                <div class="grid__text" data-fade>
+                    <p class="eyebrow">Bienvenue</p>
+                    <h2 class="h2" data-split>Une parenthèse <em>bohème</em> les pieds dans le sable</h2>
+                    <p class="lead">Niché sur l'une des plus belles plages du Golfe de Saint-Tropez, le Boho Beach vous accueille pour une expérience où se mêlent gastronomie méditerranéenne, douceur de vivre et élégance décontractée.</p>
+                    <p>De l'apéritif au coucher du soleil, chaque instant se vit au rythme des vagues, sous les bougainvilliers, autour d'une cuisine généreuse pensée par notre chef.</p>
+                </div>
+                <div class="grid__media" data-fade>
+                    <img src="assets/img/table-mer.webp" alt="Table dressée face à la Méditerranée">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LA TABLE ===== -->
+    <section class="section section--alt">
+        <div class="container">
+            <div class="grid grid--reverse">
+                <div class="grid__media" data-fade>
+                    <img src="assets/img/poulpe-risotto.webp" alt="Poulpe grillé et risotto">
+                </div>
+                <div class="grid__text" data-fade>
+                    <p class="eyebrow">La table</p>
+                    <h2 class="h2" data-split>Une cuisine du <em>soleil</em></h2>
+                    <p class="lead">Notre chef compose une carte au rythme des saisons, autour de produits frais et de saveurs méditerranéennes.</p>
+                    <p>Poissons grillés, légumes du marché, pâtes maison, plats à partager... Une cuisine sincère et généreuse, à savourer face à la mer.</p>
+                    <a href="restaurant.html" class="link-arrow">Voir la carte <span>&rarr;</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LA PLAGE ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="grid">
+                <div class="grid__text" data-fade>
+                    <p class="eyebrow">La plage</p>
+                    <h2 class="h2" data-split>Transats face à la <em>Méditerranée</em></h2>
+                    <p class="lead">Un sable fin, des parasols blancs, et une vue dégagée sur la baie de Cavalaire. Tout ce qu'il faut pour une journée parfaite.</p>
+                    <p>Réservez votre transat à la journée ou à la demi-journée. Service plage disponible : boissons fraîches, déjeuners légers et glaces servis directement à votre transat.</p>
+                    <a href="plage.html" class="link-arrow">Réserver un transat <span>&rarr;</span></a>
+                </div>
+                <div class="grid__media" data-fade>
+                    <img src="assets/img/plage-transats.webp" alt="Transats Boho Beach face à la mer">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA RÉSERVATION ===== -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta__box" data-fade>
+                <p class="eyebrow">Réservation</p>
+                <h2 class="h2" data-split>Réservez votre <em>évasion</em></h2>
+                <p class="lead">Table au restaurant, transat à la journée ou privatisation : nous nous occupons de tout pour faire de votre journée un moment inoubliable.</p>
+                <a href="contact.html" class="btn btn--primary">Nous contacter</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__brand">
+                    <img src="assets/img/logo.webp" alt="Boho Beach" class="footer__logo">
+                    <p>Plage privée &middot; Restaurant<br>Cavalaire-sur-Mer</p>
+                </div>
+                <div class="footer__col">
+                    <h4>Navigation</h4>
+                    <a href="index.html">Accueil</a>
+                    <a href="restaurant.html">Restaurant</a>
+                    <a href="plage.html">Plage</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer__col">
+                    <h4>Contact</h4>
+                    <a href="tel:+33400000000">+33 4 00 00 00 00</a>
+                    <a href="mailto:contact@bohobeach.fr">contact@bohobeach.fr</a>
+                    <p>Plage de Cavalaire<br>83240 Cavalaire-sur-Mer</p>
+                </div>
+                <div class="footer__col">
+                    <h4>Saison</h4>
+                    <p>Ouvert d'avril à octobre<br>Tous les jours, 9h &mdash; 19h</p>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; <span id="year"></span> Boho Beach. Tous droits réservés.</p>
+                <p>Site réalisé par <a href="https://weboost-studio.fr" target="_blank" rel="noopener">Weboost Studio</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="assets/js/smooth-scroll.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

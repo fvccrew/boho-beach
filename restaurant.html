@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant — Boho Beach, Cavalaire-sur-Mer</title>
+    <meta name="description" content="Restaurant méditerranéen au Boho Beach, Cavalaire-sur-Mer. Cuisine du soleil, produits frais, table face à la mer.">
+    <link rel="icon" type="image/webp" href="assets/img/logo.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/restaurant.css">
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header header--solid" id="header">
+        <div class="header__inner">
+            <a href="index.html" class="header__logo">
+                <img src="assets/img/logo.webp" alt="Boho Beach">
+            </a>
+            <nav class="nav">
+                <a href="index.html" class="nav__link">Accueil</a>
+                <a href="restaurant.html" class="nav__link nav__link--active">Restaurant</a>
+                <a href="plage.html" class="nav__link">Plage</a>
+                <a href="contact.html" class="nav__link">Contact</a>
+            </nav>
+            <button class="burger" id="burger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== MENU MOBILE ===== -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html" class="mobile-menu__link">Accueil</a>
+        <a href="restaurant.html" class="mobile-menu__link">Restaurant</a>
+        <a href="plage.html" class="mobile-menu__link">Plage</a>
+        <a href="contact.html" class="mobile-menu__link">Contact</a>
+    </div>
+
+    <!-- ===== HERO PAGE ===== -->
+    <section class="page-hero">
+        <div class="page-hero__bg" style="background-image: url('assets/img/table-dressee.webp');"></div>
+        <div class="page-hero__overlay"></div>
+        <div class="page-hero__content">
+            <p class="page-hero__eyebrow">Le Restaurant</p>
+            <h1 class="page-hero__title">
+                <span class="hero__line"><span class="hero__line-inner">Une cuisine du <em>soleil</em></span></span>
+            </h1>
+            <p class="page-hero__sub">Une carte méditerranéenne sincère, des produits frais et une vue imprenable sur la baie de Cavalaire.</p>
+        </div>
+    </section>
+
+    <!-- ===== NOTRE CUISINE ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="grid">
+                <div class="grid__text" data-fade>
+                    <p class="eyebrow">Notre cuisine</p>
+                    <h2 class="h2" data-split>L'âme de la <em>Méditerranée</em> dans l'assiette</h2>
+                    <p class="lead">Pâtes fraîches aux palourdes, poissons grillés du jour, viandes marinées aux herbes de Provence... Notre chef compose une carte généreuse, fidèle aux saveurs du Sud.</p>
+                    <p>Chaque plat est pensé pour être partagé, à savourer sans hâte, les pieds dans le sable et le regard porté sur l'horizon.</p>
+                </div>
+                <div class="grid__media" data-fade>
+                    <img src="assets/img/pates-mer.webp" alt="Pâtes aux palourdes face à la mer">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== L AMBIANCE ===== -->
+    <section class="section section--alt">
+        <div class="container">
+            <div class="grid grid--reverse">
+                <div class="grid__media" data-fade>
+                    <img src="assets/img/banquette-coussins.webp" alt="Banquette avec coussins bohèmes">
+                </div>
+                <div class="grid__text" data-fade>
+                    <p class="eyebrow">L'ambiance</p>
+                    <h2 class="h2" data-split>Un cadre <em>bohème</em> et chaleureux</h2>
+                    <p class="lead">Tables en bois brut, coussins en lin naturel, vaisselle artisanale et lampes en fibres tressées. Tout est pensé pour vous faire oublier le temps.</p>
+                    <p>Du déjeuner ensoleillé au dîner sous les étoiles, l'atmosphère se transforme au rythme de la journée pour offrir une expérience unique à chaque visite.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LA CARTE ===== -->
+    <section class="menu">
+        <div class="container">
+            <div class="menu__head" data-fade>
+                <p class="eyebrow">La carte</p>
+                <h2 class="h2 h2--center" data-split>Notre <em>carte</em></h2>
+                <p class="menu__intro">Une cuisine méditerranéenne généreuse, à savourer face à la mer. Notre carte évolue au gré des saisons.</p>
+            </div>
+
+            <!-- Tapas -->
+            <div class="menu__category" data-fade>
+                <h3 class="menu__category-title">Tapas</h3>
+                <ul class="menu__list">
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Assiette de jambon ibérique</h4>
+                            <span class="menu__price">28 €</span>
+                        </div>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Nems poulet</h4>
+                            <span class="menu__price">16 €</span>
+                        </div>
+                        <p class="menu__desc">5 pièces</p>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Croque-truffe d'été</h4>
+                            <span class="menu__price">22 €</span>
+                        </div>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Crispy tenders</h4>
+                            <span class="menu__price">17 €</span>
+                        </div>
+                        <p class="menu__desc">5 pièces et assortiment de sauces</p>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Accras créole</h4>
+                            <span class="menu__price">18 €</span>
+                        </div>
+                        <p class="menu__desc">12 pièces</p>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Tempura de gambas aux amandes</h4>
+                            <span class="menu__price">26 €</span>
+                        </div>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Panisses marseillaises</h4>
+                            <span class="menu__price">14 €</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Entrées -->
+            <div class="menu__category" data-fade>
+                <h3 class="menu__category-title">Entrées</h3>
+                <ul class="menu__list">
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>La Caesar façon Boho</h4>
+                            <span class="menu__price">24 €</span>
+                        </div>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Burrata crémeuse et ses tomates de couleurs</h4>
+                            <span class="menu__price">22 €</span>
+                        </div>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Carpaccio de poulpe aux agrumes</h4>
+                            <span class="menu__price">26 €</span>
+                        </div>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Carpaccio de bœuf garni</h4>
+                            <span class="menu__price">26 €</span>
+                        </div>
+                        <p class="menu__desc">Frites maison</p>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Gaspacho concombre, menthe, basilic</h4>
+                            <span class="menu__price">17 €</span>
+                        </div>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Salade fraîcheur</h4>
+                            <span class="menu__price">23 €</span>
+                        </div>
+                        <p class="menu__desc">Feta, pastèque, concombre</p>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Tartare de thon et sa vinaigrette fruit de la passion</h4>
+                            <span class="menu__price">28 €</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Poissons -->
+            <div class="menu__category" data-fade>
+                <h3 class="menu__category-title">Poissons</h3>
+                <ul class="menu__list">
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Gambas sauvages rôties au saté</h4>
+                            <span class="menu__price">32 €</span>
+                        </div>
+                        <p class="menu__desc">Riz blanc</p>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Tataki de thon pané aux deux sésames</h4>
+                            <span class="menu__price">34 €</span>
+                        </div>
+                        <p class="menu__desc">Légumes, sauce échalotes &amp; gingembre</p>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Encornets en persillade</h4>
+                            <span class="menu__price">28 €</span>
+                        </div>
+                        <p class="menu__desc">Wok de légumes</p>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Tentacule de poulpe</h4>
+                            <span class="menu__price">34 €</span>
+                        </div>
+                        <p class="menu__desc">Risotto chorizo et poivrons</p>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Pêche du jour selon arrivage</h4>
+                            <span class="menu__price">Voir tableau</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Viandes -->
+            <div class="menu__category" data-fade>
+                <h3 class="menu__category-title">Viandes</h3>
+                <ul class="menu__list">
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Boho's burger</h4>
+                            <span class="menu__price">25 €</span>
+                        </div>
+                        <p class="menu__desc">Frites maison</p>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Tartare de bœuf</h4>
+                            <span class="menu__price">23 €</span>
+                        </div>
+                        <p class="menu__desc">Frites maison, salade</p>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Entrecôte de bœuf grillée 300 g</h4>
+                            <span class="menu__price">36 €</span>
+                        </div>
+                        <p class="menu__desc">Frites maison, salade</p>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Côtelettes d'agneau</h4>
+                            <span class="menu__price">34 €</span>
+                        </div>
+                        <p class="menu__desc">Purée maison et son jus corsé</p>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Escalope de veau milanaise</h4>
+                            <span class="menu__price">34 €</span>
+                        </div>
+                        <p class="menu__desc">Pâtes sauce tomate</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Pâtes -->
+            <div class="menu__category" data-fade>
+                <h3 class="menu__category-title">Pâtes</h3>
+                <ul class="menu__list">
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Linguine aux palourdes</h4>
+                            <span class="menu__price">27 €</span>
+                        </div>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Rigatoni all'amatriciana</h4>
+                            <span class="menu__price">25 €</span>
+                        </div>
+                        <p class="menu__desc">Sauce tomate, guanciale, pecorino</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Garnitures -->
+            <div class="menu__category" data-fade>
+                <h3 class="menu__category-title">Garnitures</h3>
+                <ul class="menu__list">
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Salade, riz ou purée</h4>
+                            <span class="menu__price">6 €</span>
+                        </div>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Frites maison</h4>
+                            <span class="menu__price">7 €</span>
+                        </div>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Wok de légumes</h4>
+                            <span class="menu__price">7 €</span>
+                        </div>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Purée à la truffe d'été</h4>
+                            <span class="menu__price">15 €</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Menu Enfants -->
+            <div class="menu__category" data-fade>
+                <h3 class="menu__category-title">Menu enfants</h3>
+                <ul class="menu__list menu__list--simple">
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Steak haché</h4>
+                        </div>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Crispy chicken</h4>
+                        </div>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Poisson</h4>
+                        </div>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Pâtes</h4>
+                        </div>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Sirop à l'eau</h4>
+                        </div>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Boule de glace</h4>
+                        </div>
+                    </li>
+                    <li class="menu__item">
+                        <div class="menu__item-head">
+                            <h4>Glace enfant</h4>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <p class="menu__note" data-fade><em>Liste des allergènes disponible sur demande. Carte susceptible d'évoluer selon les arrivages.</em></p>
+        </div>
+    </section>
+
+    <!-- ===== SIGNATURE ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="grid">
+                <div class="grid__text" data-fade>
+                    <p class="eyebrow">Le plat signature</p>
+                    <h2 class="h2" data-split>La côte de bœuf <em>au feu de bois</em></h2>
+                    <p class="lead">Notre incontournable. Une viande de caractère, marinée aux herbes et saisie au feu de bois, accompagnée de tomates rôties et romarin frais.</p>
+                    <p>À partager à deux ou à savourer seul, c'est l'expérience Boho dans toute sa générosité.</p>
+                </div>
+                <div class="grid__media" data-fade>
+                    <img src="assets/img/viande-grillee.webp" alt="Côte de bœuf grillée">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA RÉSERVATION ===== -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta__box" data-fade>
+                <p class="eyebrow">Réservation</p>
+                <h2 class="h2" data-split>Réservez votre <em>table</em></h2>
+                <p class="lead">Pour le déjeuner ou le dîner, en couple ou entre amis. Le Boho Beach vous accueille tous les jours d'avril à octobre.</p>
+                <a href="contact.html" class="btn btn--primary">Nous contacter</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__brand">
+                    <img src="assets/img/logo.webp" alt="Boho Beach" class="footer__logo">
+                    <p>Plage privée &middot; Restaurant<br>Cavalaire-sur-Mer</p>
+                </div>
+                <div class="footer__col">
+                    <h4>Navigation</h4>
+                    <a href="index.html">Accueil</a>
+                    <a href="restaurant.html">Restaurant</a>
+                    <a href="plage.html">Plage</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer__col">
+                    <h4>Contact</h4>
+                    <a href="tel:+33400000000">+33 4 00 00 00 00</a>
+                    <a href="mailto:contact@bohobeach.fr">contact@bohobeach.fr</a>
+                    <p>Plage de Cavalaire<br>83240 Cavalaire-sur-Mer</p>
+                </div>
+                <div class="footer__col">
+                    <h4>Saison</h4>
+                    <p>Ouvert d'avril à octobre<br>Tous les jours, 9h &mdash; 19h</p>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; <span id="year"></span> Boho Beach. Tous droits réservés.</p>
+                <p>Site réalisé par <a href="https://weboost-studio.fr" target="_blank" rel="noopener">Weboost Studio</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="assets/js/smooth-scroll.js"></script>
+    <script src="assets/js/restaurant.js"></script>
+</body>
+</html>

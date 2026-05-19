@@ -1,0 +1,169 @@
+/* ============================================
+   BOHO BEACH — RESTAURANT.CSS
+   Styles spécifiques à la page restaurant
+   ============================================ */
+
+/* ===== PAGE HERO (court) ===== */
+.page-hero {
+    position: relative;
+    height: 70vh; min-height: 480px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    color: #fff;
+}
+.page-hero__bg {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+}
+.page-hero__overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.25) 50%, rgba(0,0,0,0.5) 100%);
+}
+.page-hero__content {
+    position: relative; z-index: 2;
+    text-align: center;
+    max-width: 800px;
+    padding: 6rem var(--pad) 2rem;
+}
+.page-hero__eyebrow {
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.4em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    color: rgba(255,255,255,0.85);
+}
+.page-hero__title {
+    font-family: var(--f-display); font-weight: 300;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1.1; letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+}
+.page-hero__title em { font-style: italic; color: #f0d9a8; }
+.page-hero__sub {
+    font-size: 1.05rem;
+    max-width: 580px; margin: 0 auto;
+    color: rgba(255,255,255,0.92);
+}
+
+/* Les lignes de titre du hero secondaire */
+.hero__line { display: block; overflow: hidden; padding: 0.05em 0; }
+.hero__line-inner {
+    display: inline-block;
+    transform: translateY(110%);
+    will-change: transform;
+}
+
+/* ===== MENU CARTE ===== */
+.menu {
+    padding: clamp(5rem, 10vw, 8rem) 0;
+    background: var(--c-bg);
+}
+.menu__head {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 5rem;
+}
+.menu__intro {
+    color: var(--c-text-soft);
+    font-size: 1.05rem;
+    margin-top: 1rem;
+}
+
+.menu__category {
+    max-width: 760px;
+    margin: 0 auto 4rem;
+}
+.menu__category-title {
+    font-family: var(--f-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--c-gold);
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--c-line);
+    letter-spacing: 0.05em;
+}
+
+.menu__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+.menu__item {
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--c-line);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.2, 0, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0, 0.2, 1);
+}
+.menu__item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.menu__item:last-child { border-bottom: none; }
+
+/* Effet hover sur item */
+.menu__item:hover .menu__item-head h4 {
+    color: var(--c-gold);
+}
+.menu__item-head h4 {
+    transition: color 0.3s ease;
+}
+
+.menu__item-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+.menu__item-head h4 {
+    font-family: var(--f-display);
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--c-accent-dark);
+}
+.menu__price {
+    font-family: var(--f-sans);
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--c-gold);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+.menu__desc {
+    color: var(--c-text-soft);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    max-width: 600px;
+}
+.menu__note {
+    text-align: center;
+    color: var(--c-text-soft);
+    font-size: 0.85rem;
+    margin-top: 3rem;
+    font-style: italic;
+}
+
+/* Menu enfants : style compact en grille */
+.menu__list--simple {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem 2rem;
+}
+.menu__list--simple .menu__item {
+    padding-bottom: 0.75rem;
+    opacity: 1;
+    transform: none;
+}
+.menu__list--simple .menu__item-head h4 {
+    font-size: 1.15rem;
+    font-weight: 400;
+}
+@media (max-width: 600px) {
+    .menu__list--simple {
+        grid-template-columns: 1fr;
+    }
+}
