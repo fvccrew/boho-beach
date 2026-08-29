@@ -14,22 +14,24 @@
 </head>
 <body>
 
-    <!-- ===== INTRO ===== -->
-    <div class="intro" id="intro">
-        <video class="intro__video" id="introVideo" autoplay muted playsinline preload="auto">
-            <source src="assets/video/intro.mp4" type="video/mp4">
-        </video>
-        <div class="intro__overlay"></div>
-        <div class="intro__inner">
-            <img src="assets/img/logo.webp" alt="Boho Beach" class="intro__logo">
-            <div class="intro__line"></div>
-            <h2 class="intro__title">
-                <span class="intro__letter">B</span><span class="intro__letter">O</span><span class="intro__letter">H</span><span class="intro__letter">O</span><span class="intro__letter intro__letter--space">&nbsp;</span><span class="intro__letter">B</span><span class="intro__letter">E</span><span class="intro__letter">A</span><span class="intro__letter">C</span><span class="intro__letter">H</span>
+    <!-- ===== PRÉLOADEUR — LEVER DE SOLEIL SUR LA MER ===== -->
+    <div class="preloader" id="preloader">
+        <canvas class="preloader__scene" id="preloaderCanvas"></canvas>
+        <div class="preloader__grain"></div>
+        <div class="preloader__content" id="preloaderContent">
+            <div class="preloader__ring">
+                <svg class="preloader__ring-svg" viewBox="0 0 120 120">
+                    <circle class="preloader__ring-track" cx="60" cy="60" r="54"></circle>
+                    <circle class="preloader__ring-progress" id="preloaderRingProgress" cx="60" cy="60" r="54"></circle>
+                </svg>
+                <img src="assets/img/logo.webp" alt="Boho Beach" class="preloader__logo">
+            </div>
+            <p class="preloader__count"><span id="preloaderPercent">0</span><span class="preloader__percent-sign">%</span></p>
+            <h2 class="preloader__title">
+                <span class="preloader__letter">B</span><span class="preloader__letter">O</span><span class="preloader__letter">H</span><span class="preloader__letter">O</span><span class="preloader__letter preloader__letter--space">&nbsp;</span><span class="preloader__letter">B</span><span class="preloader__letter">E</span><span class="preloader__letter">A</span><span class="preloader__letter">C</span><span class="preloader__letter">H</span>
             </h2>
-            <p class="intro__tagline">Plage privée &middot; Cavalaire-sur-Mer</p>
+            <p class="preloader__tagline">Plage privée &middot; Cavalaire-sur-Mer</p>
         </div>
-        <div class="intro__shutter intro__shutter--top"></div>
-        <div class="intro__shutter intro__shutter--bottom"></div>
     </div>
 
     <!-- ===== HEADER ===== -->
