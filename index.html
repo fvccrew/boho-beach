@@ -11,6 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/index.css">
+    <script>window.__bohoDeferCommonInit = true;</script>
 </head>
 <body>
 
@@ -54,25 +55,40 @@
 
     <!-- ===== MENU MOBILE ===== -->
     <div class="mobile-menu" id="mobileMenu">
-        <a href="index.html" class="mobile-menu__link">Accueil</a>
-        <a href="restaurant.html" class="mobile-menu__link">Restaurant</a>
-        <a href="plage.html" class="mobile-menu__link">Plage</a>
-        <a href="contact.html" class="mobile-menu__link">Contact</a>
+        <div class="mobile-menu__inner">
+            <div class="mobile-menu__row"><span class="mobile-menu__num">01</span><a href="index.html" class="mobile-menu__link">Accueil</a></div>
+            <div class="mobile-menu__row"><span class="mobile-menu__num">02</span><a href="restaurant.html" class="mobile-menu__link">Restaurant</a></div>
+            <div class="mobile-menu__row"><span class="mobile-menu__num">03</span><a href="plage.html" class="mobile-menu__link">Plage</a></div>
+            <div class="mobile-menu__row"><span class="mobile-menu__num">04</span><a href="contact.html" class="mobile-menu__link">Contact</a></div>
+        </div>
+        <div class="mobile-menu__foot">
+            <a href="tel:+33768482868">07 68 48 28 68</a>
+            <span>Allée des Anthémis &middot; 83240 Cavalaire-sur-Mer</span>
+        </div>
     </div>
 
-    <!-- ===== HERO ===== -->
-    <section class="hero">
-        <div class="hero__bg" style="background-image: url('assets/img/hero-pergola.webp');"></div>
+    <!-- ===== HERO — expérience vidéo plein écran ===== -->
+    <section class="hero" id="hero">
+        <div class="hero__media">
+            <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-pergola.webp">
+                <source src="assets/video/intro.mp4" type="video/mp4">
+            </video>
+            <img class="hero__poster" src="assets/img/hero-pergola.webp" alt="">
+        </div>
+        <canvas class="hero__particles" id="heroParticles" aria-hidden="true"></canvas>
         <div class="hero__overlay"></div>
+        <div class="hero__vignette"></div>
         <div class="hero__content">
             <p class="hero__eyebrow">Plage privée &middot; Cavalaire-sur-Mer</p>
             <h1 class="hero__title">
                 <span class="hero__line"><span class="hero__line-inner">Là où la Méditerranée</span></span>
                 <span class="hero__line"><span class="hero__line-inner"><em>se savoure</em></span></span>
             </h1>
-            <p class="hero__sub">Cuisine méditerranéenne, transats face à la mer et ambiance bohème chic dans le Golfe de Saint-Tropez.</p>
-            <div class="hero__cta">
-                <a href="contact.html" class="btn btn--primary">Réserver une table</a>
+            <div class="hero__footline">
+                <p class="hero__sub">Cuisine méditerranéenne, transats face à la mer et ambiance bohème chic dans le Golfe de Saint-Tropez.</p>
+                <div class="hero__cta">
+                    <a href="contact.html" class="btn btn--primary">Réserver une table</a>
+                </div>
             </div>
         </div>
         <div class="hero__scroll">
@@ -81,64 +97,235 @@
         </div>
     </section>
 
-    <!-- ===== INTRO TEXTE ===== -->
+    <!-- ===== 01 — BIENVENUE (manifeste) ===== -->
     <section class="section">
         <div class="container">
             <div class="grid">
                 <div class="grid__text" data-fade>
-                    <p class="eyebrow">Bienvenue</p>
+                    <p class="section-mark"><span class="section-mark__num">01</span><span class="section-mark__line"></span><span class="section-mark__label">Bienvenue</span></p>
                     <h2 class="h2" data-split>Une parenthèse <em>bohème</em> les pieds dans le sable</h2>
                     <p class="lead">Niché sur l'une des plus belles plages du Golfe de Saint-Tropez, le Boho Beach vous accueille pour une expérience où se mêlent gastronomie méditerranéenne, douceur de vivre et élégance décontractée.</p>
                     <p>De l'apéritif au coucher du soleil, chaque instant se vit au rythme des vagues, sous les bougainvilliers, autour d'une cuisine généreuse pensée par notre chef.</p>
+                    <p class="manifesto-quote">« Le Boho Beach n'est pas juste une plage. C'est un état d'esprit. »</p>
                 </div>
-                <div class="grid__media" data-fade>
-                    <img src="assets/img/table-mer.webp" alt="Table dressée face à la Méditerranée">
+                <div class="compose" data-fade>
+                    <div class="compose__main">
+                        <img src="assets/img/table-mer.webp" alt="Table dressée face à la Méditerranée" loading="lazy">
+                    </div>
+                    <div class="compose__float compose__float--br">
+                        <img src="assets/img/hero-pergola.webp" alt="Pergola fleurie de bougainvilliers face à la mer" loading="lazy">
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ===== LA TABLE ===== -->
+    <!-- ===== 02 — L'EXPÉRIENCE (une journée Boho) ===== -->
     <section class="section section--alt">
         <div class="container">
+            <div class="menu__head" data-fade style="margin-bottom: 4rem;">
+                <p class="section-mark section-mark--center"><span class="section-mark__num">02</span><span class="section-mark__line"></span><span class="section-mark__label">L'expérience</span></p>
+                <h2 class="h2 h2--center" data-split>Une journée <em>les pieds dans l'eau</em></h2>
+                <p class="menu__intro">Ici, le temps ralentit. Le bruit de la ville s'efface au profit du chant des cigales, du clapotis des vagues et du vent qui caresse les pins.</p>
+            </div>
+            <div class="moments" data-cascade=".moment">
+                <div class="moment">
+                    <img src="assets/img/olivier-mer.webp" alt="Vue calme de la mer entre les branches d'un olivier, tôt le matin" loading="lazy">
+                    <div class="moment__overlay"></div>
+                    <div class="moment__content">
+                        <span class="moment__num">Le matin</span>
+                        <h3 class="moment__title">On s'autorise à ne rien faire</h3>
+                        <p class="moment__text">Posez votre sac, ôtez vos chaussures, et laissez-vous porter par le sable et l'horizon.</p>
+                    </div>
+                </div>
+                <div class="moment">
+                    <img src="assets/img/table-vue-mer.webp" alt="Table dressée face à la mer sous un lustre en fibres tressées" loading="lazy">
+                    <div class="moment__overlay"></div>
+                    <div class="moment__content">
+                        <span class="moment__num">Midi</span>
+                        <h3 class="moment__title">La table se dresse face à l'horizon</h3>
+                        <p class="moment__text">Une carafe de rosé bien frais, le soleil qui filtre à travers les lustres tressés.</p>
+                    </div>
+                </div>
+                <div class="moment">
+                    <img src="assets/img/cocktail-mer.webp" alt="Cocktail servi face à la mer en fin de journée" loading="lazy">
+                    <div class="moment__overlay"></div>
+                    <div class="moment__content">
+                        <span class="moment__num">Le soir</span>
+                        <h3 class="moment__title">La mer prend des reflets dorés</h3>
+                        <p class="moment__text">Les bougies s'allument, l'apéritif se prolonge. Tout simplement.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 03 — LA PLAGE ===== -->
+    <section class="section">
+        <div class="container">
             <div class="grid grid--reverse">
-                <div class="grid__media" data-fade>
-                    <img src="assets/img/poulpe-risotto.webp" alt="Poulpe grillé et risotto">
+                <div class="compose" data-fade>
+                    <div class="compose__main">
+                        <img src="assets/img/plage-transats.webp" alt="Transats et parasols blancs Boho Beach face à la mer" loading="lazy">
+                    </div>
+                    <div class="compose__float compose__float--bl">
+                        <img src="assets/img/transat-parasol.webp" alt="Transat sous parasol blanc entouré de pins" loading="lazy">
+                    </div>
                 </div>
                 <div class="grid__text" data-fade>
-                    <p class="eyebrow">La table</p>
+                    <p class="section-mark"><span class="section-mark__num">03</span><span class="section-mark__line"></span><span class="section-mark__label">La plage</span></p>
+                    <h2 class="h2" data-split>Transats face à la <em>Méditerranée</em></h2>
+                    <p class="lead">Un sable fin, des parasols blancs, et une vue dégagée sur la baie de Cavalaire. Tout ce qu'il faut pour une journée parfaite.</p>
+                    <p>Réservez votre transat à la journée ou à la demi-journée. Service plage disponible : boissons fraîches, déjeuners légers et glaces servis directement à votre transat.</p>
+                    <a href="plage.html" class="link-arrow">Découvrir la plage <span>&rarr;</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 04 — LA TABLE ===== -->
+    <section class="section section--alt">
+        <div class="container">
+            <div class="grid">
+                <div class="grid__text" data-fade>
+                    <p class="section-mark"><span class="section-mark__num">04</span><span class="section-mark__line"></span><span class="section-mark__label">La table</span></p>
                     <h2 class="h2" data-split>Une cuisine du <em>soleil</em></h2>
                     <p class="lead">Notre chef compose une carte au rythme des saisons, autour de produits frais et de saveurs méditerranéennes.</p>
                     <p>Poissons grillés, légumes du marché, pâtes maison, plats à partager... Une cuisine sincère et généreuse, à savourer face à la mer.</p>
                     <a href="restaurant.html" class="link-arrow">Voir la carte <span>&rarr;</span></a>
                 </div>
+                <div class="compose" data-fade>
+                    <div class="compose__main">
+                        <img src="assets/img/poulpe-risotto.webp" alt="Tentacule de poulpe grillé et risotto chorizo et poivrons" loading="lazy">
+                    </div>
+                    <div class="compose__float compose__float--tr">
+                        <img src="assets/img/salade-quinoa.webp" alt="Salade fraîcheur quinoa, feta et légumes de couleurs" loading="lazy">
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid" style="margin-top: clamp(4rem, 8vw, 6rem);">
+                <div class="grid__media" data-fade>
+                    <img src="assets/img/viande-grillee.webp" alt="Côte de bœuf grillée au feu de bois" loading="lazy">
+                </div>
+                <div class="grid__text" data-fade>
+                    <p class="eyebrow">Le plat signature</p>
+                    <h2 class="h2" data-split>La côte de bœuf <em>au feu de bois</em></h2>
+                    <p class="lead">Notre incontournable. Une viande de caractère, marinée aux herbes et saisie au feu de bois, accompagnée de tomates rôties et romarin frais.</p>
+                    <p>À partager à deux ou à savourer seul, c'est l'expérience Boho dans toute sa générosité.</p>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- ===== LA PLAGE ===== -->
+    <!-- ===== 05 — EXPÉRIENCES (réservation) ===== -->
     <section class="section">
         <div class="container">
-            <div class="grid">
-                <div class="grid__text" data-fade>
-                    <p class="eyebrow">La plage</p>
-                    <h2 class="h2" data-split>Transats face à la <em>Méditerranée</em></h2>
-                    <p class="lead">Un sable fin, des parasols blancs, et une vue dégagée sur la baie de Cavalaire. Tout ce qu'il faut pour une journée parfaite.</p>
-                    <p>Réservez votre transat à la journée ou à la demi-journée. Service plage disponible : boissons fraîches, déjeuners légers et glaces servis directement à votre transat.</p>
-                    <a href="plage.html" class="link-arrow">Réserver un transat <span>&rarr;</span></a>
+            <div class="menu__head" data-fade style="margin-bottom: 3.5rem;">
+                <p class="section-mark section-mark--center"><span class="section-mark__num">05</span><span class="section-mark__line"></span><span class="section-mark__label">Expériences</span></p>
+                <h2 class="h2 h2--center" data-split>Choisissez votre <em>évasion</em></h2>
+            </div>
+            <div class="reserve" data-cascade=".reserve-card">
+                <a href="restaurant.html" class="reserve-card">
+                    <img src="assets/img/table-dressee.webp" alt="Table dressée du restaurant Boho Beach" loading="lazy">
+                    <div class="reserve-card__overlay"></div>
+                    <div class="reserve-card__body">
+                        <span class="reserve-card__num">01</span>
+                        <h3 class="reserve-card__title">La table</h3>
+                        <p class="reserve-card__text">Déjeuner ou dîner face à la mer, en couple ou entre amis.</p>
+                        <span class="reserve-card__link">Voir le restaurant <span aria-hidden="true">&rarr;</span></span>
+                    </div>
+                </a>
+                <a href="plage.html" class="reserve-card">
+                    <img src="assets/img/banquette-coussins.webp" alt="Banquette et coussins bohèmes du Boho Beach" loading="lazy">
+                    <div class="reserve-card__overlay"></div>
+                    <div class="reserve-card__body">
+                        <span class="reserve-card__num">02</span>
+                        <h3 class="reserve-card__title">Le transat</h3>
+                        <p class="reserve-card__text">À la journée ou à la demi-journée, service plage inclus.</p>
+                        <span class="reserve-card__link">Voir la plage <span aria-hidden="true">&rarr;</span></span>
+                    </div>
+                </a>
+                <a href="contact.html" class="reserve-card">
+                    <img src="assets/img/enseigne-boho.webp" alt="Enseigne Boho Beach" loading="lazy">
+                    <div class="reserve-card__overlay"></div>
+                    <div class="reserve-card__body">
+                        <span class="reserve-card__num">03</span>
+                        <h3 class="reserve-card__title">La privatisation</h3>
+                        <p class="reserve-card__text">Anniversaire, mariage, séminaire : le lieu devient le vôtre.</p>
+                        <span class="reserve-card__link">Nous contacter <span aria-hidden="true">&rarr;</span></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 06 — GALERIE ===== -->
+    <section class="gallery">
+        <div class="container">
+            <div class="gallery__head" data-fade>
+                <div>
+                    <p class="section-mark section-mark--light"><span class="section-mark__num">06</span><span class="section-mark__line"></span><span class="section-mark__label">Galerie</span></p>
+                    <h2 class="h2" data-split style="color: var(--c-cream);">L'esprit <em>Boho</em> en images</h2>
                 </div>
-                <div class="grid__media" data-fade>
-                    <img src="assets/img/plage-transats.webp" alt="Transats Boho Beach face à la mer">
+                <div class="gallery__nav">
+                    <button class="gallery__nav-btn" data-dir="prev" aria-label="Image précédente">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 18l-6-6 6-6"/></svg>
+                    </button>
+                    <button class="gallery__nav-btn" data-dir="next" aria-label="Image suivante">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 18l6-6-6-6"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="gallery-track" tabindex="0" role="region" aria-label="Galerie photo Boho Beach, défilement horizontal">
+            <div class="gallery-item"><img src="assets/img/huile-olive.webp" alt="Huile d'olive Boho Beach en carafe artisanale" loading="lazy"><span class="gallery-item__tag">Produits maison</span></div>
+            <div class="gallery-item"><img src="assets/img/pates-mer.webp" alt="Pâtes aux palourdes face à la mer" loading="lazy"><span class="gallery-item__tag">La table</span></div>
+            <div class="gallery-item"><img src="assets/img/staff-tshirts.webp" alt="L'équipe Boho Beach" loading="lazy"><span class="gallery-item__tag">L'équipe</span></div>
+            <div class="gallery-item"><img src="assets/img/table-dressee.webp" alt="Table dressée sous la pergola" loading="lazy"><span class="gallery-item__tag">L'ambiance</span></div>
+            <div class="gallery-item"><img src="assets/img/olivier-mer.webp" alt="Guirlande lumineuse dans un olivier face à la mer" loading="lazy"><span class="gallery-item__tag">Le lieu</span></div>
+            <div class="gallery-item"><img src="assets/img/cocktail-mer.webp" alt="Cocktail signature Boho Beach" loading="lazy"><span class="gallery-item__tag">Les cocktails</span></div>
+        </div>
+    </section>
+
+    <!-- ===== 07 — BON À SAVOIR ===== -->
+    <section class="infos">
+        <div class="container">
+            <div class="infos__head" data-fade>
+                <p class="section-mark section-mark--center"><span class="section-mark__num">07</span><span class="section-mark__line"></span><span class="section-mark__label">Bon à savoir</span></p>
+                <h2 class="h2 h2--center" data-split>Préparez votre <em>venue</em></h2>
+            </div>
+            <div class="infos__grid" data-cascade=".info-card">
+                <div class="info-card">
+                    <div class="info-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    </div>
+                    <h3>Horaires</h3>
+                    <p>Tous les jours d'avril à octobre<br>De 9h à 19h pour la plage</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 22s-8-7-8-13a8 8 0 0 1 16 0c0 6-8 13-8 13z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                    </div>
+                    <h3>Accès</h3>
+                    <p>Allée des Anthémis<br>83240 Cavalaire-sur-Mer<br>Parking à proximité</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/></svg>
+                    </div>
+                    <h3>Réservation</h3>
+                    <p>Conseillée en haute saison<br>Uniquement par téléphone<br>Privatisation sur demande</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ===== CTA RÉSERVATION ===== -->
-    <section class="cta">
+    <!-- ===== 08 — CTA RÉSERVATION ===== -->
+    <section class="cta section--ink">
         <div class="container">
-            <div class="cta__box" data-fade>
-                <p class="eyebrow">Réservation</p>
+            <div class="cta__box" data-fade style="background: transparent; border-color: rgba(255,249,239,0.18);">
+                <p class="section-mark section-mark--center section-mark--light"><span class="section-mark__num">08</span><span class="section-mark__line"></span><span class="section-mark__label">Réservation</span></p>
                 <h2 class="h2" data-split>Réservez votre <em>évasion</em></h2>
                 <p class="lead">Table au restaurant, transat à la journée ou privatisation : nous nous occupons de tout pour faire de votre journée un moment inoubliable.</p>
                 <a href="contact.html" class="btn btn--primary">Nous contacter</a>
@@ -163,7 +350,7 @@
                 </div>
                 <div class="footer__col">
                     <h4>Contact</h4>
-                    <a href="tel:+33400000000">+33 4 00 00 00 00</a>
+                    <a href="tel:+33768482868">07 68 48 28 68</a>
                     <a href="mailto:contact@bohobeach.fr">contact@bohobeach.fr</a>
                     <p>Plage de Cavalaire<br>83240 Cavalaire-sur-Mer</p>
                 </div>
@@ -181,6 +368,7 @@
 
     <!-- ===== SCRIPTS ===== -->
     <script src="assets/js/smooth-scroll.js"></script>
+    <script src="assets/js/common.js"></script>
     <script src="assets/js/main.js"></script>
 </body>
 </html>

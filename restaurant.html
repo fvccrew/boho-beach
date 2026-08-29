@@ -34,10 +34,16 @@
 
     <!-- ===== MENU MOBILE ===== -->
     <div class="mobile-menu" id="mobileMenu">
-        <a href="index.html" class="mobile-menu__link">Accueil</a>
-        <a href="restaurant.html" class="mobile-menu__link">Restaurant</a>
-        <a href="plage.html" class="mobile-menu__link">Plage</a>
-        <a href="contact.html" class="mobile-menu__link">Contact</a>
+        <div class="mobile-menu__inner">
+            <div class="mobile-menu__row"><span class="mobile-menu__num">01</span><a href="index.html" class="mobile-menu__link">Accueil</a></div>
+            <div class="mobile-menu__row"><span class="mobile-menu__num">02</span><a href="restaurant.html" class="mobile-menu__link">Restaurant</a></div>
+            <div class="mobile-menu__row"><span class="mobile-menu__num">03</span><a href="plage.html" class="mobile-menu__link">Plage</a></div>
+            <div class="mobile-menu__row"><span class="mobile-menu__num">04</span><a href="contact.html" class="mobile-menu__link">Contact</a></div>
+        </div>
+        <div class="mobile-menu__foot">
+            <a href="tel:+33768482868">07 68 48 28 68</a>
+            <span>Allée des Anthémis &middot; 83240 Cavalaire-sur-Mer</span>
+        </div>
     </div>
 
     <!-- ===== HERO PAGE ===== -->
@@ -58,13 +64,18 @@
         <div class="container">
             <div class="grid">
                 <div class="grid__text" data-fade>
-                    <p class="eyebrow">Notre cuisine</p>
+                    <p class="section-mark"><span class="section-mark__num">01</span><span class="section-mark__line"></span><span class="section-mark__label">Notre cuisine</span></p>
                     <h2 class="h2" data-split>L'âme de la <em>Méditerranée</em> dans l'assiette</h2>
                     <p class="lead">Pâtes fraîches aux palourdes, poissons grillés du jour, viandes marinées aux herbes de Provence... Notre chef compose une carte généreuse, fidèle aux saveurs du Sud.</p>
                     <p>Chaque plat est pensé pour être partagé, à savourer sans hâte, les pieds dans le sable et le regard porté sur l'horizon.</p>
                 </div>
-                <div class="grid__media" data-fade>
-                    <img src="assets/img/pates-mer.webp" alt="Pâtes aux palourdes face à la mer">
+                <div class="compose" data-fade>
+                    <div class="compose__main">
+                        <img src="assets/img/pates-mer.webp" alt="Pâtes aux palourdes face à la mer" loading="lazy">
+                    </div>
+                    <div class="compose__float compose__float--br">
+                        <img src="assets/img/salade-quinoa.webp" alt="Salade fraîcheur quinoa, feta et légumes de couleurs" loading="lazy">
+                    </div>
                 </div>
             </div>
         </div>
@@ -74,11 +85,16 @@
     <section class="section section--alt">
         <div class="container">
             <div class="grid grid--reverse">
-                <div class="grid__media" data-fade>
-                    <img src="assets/img/banquette-coussins.webp" alt="Banquette avec coussins bohèmes">
+                <div class="compose" data-fade>
+                    <div class="compose__main">
+                        <img src="assets/img/banquette-coussins.webp" alt="Banquette avec coussins bohèmes" loading="lazy">
+                    </div>
+                    <div class="compose__float compose__float--bl">
+                        <img src="assets/img/huile-olive.webp" alt="Huile d'olive Boho Beach en carafe artisanale" loading="lazy">
+                    </div>
                 </div>
                 <div class="grid__text" data-fade>
-                    <p class="eyebrow">L'ambiance</p>
+                    <p class="section-mark"><span class="section-mark__num">02</span><span class="section-mark__line"></span><span class="section-mark__label">L'ambiance</span></p>
                     <h2 class="h2" data-split>Un cadre <em>bohème</em> et chaleureux</h2>
                     <p class="lead">Tables en bois brut, coussins en lin naturel, vaisselle artisanale et lampes en fibres tressées. Tout est pensé pour vous faire oublier le temps.</p>
                     <p>Du déjeuner ensoleillé au dîner sous les étoiles, l'atmosphère se transforme au rythme de la journée pour offrir une expérience unique à chaque visite.</p>
@@ -97,7 +113,7 @@
             </div>
 
             <!-- Tapas -->
-            <div class="menu__category" data-fade>
+            <div class="menu__category" data-fade data-cascade=".menu__item">
                 <h3 class="menu__category-title">Tapas</h3>
                 <ul class="menu__list">
                     <li class="menu__item">
@@ -149,7 +165,7 @@
             </div>
 
             <!-- Entrées -->
-            <div class="menu__category" data-fade>
+            <div class="menu__category" data-fade data-cascade=".menu__item">
                 <h3 class="menu__category-title">Entrées</h3>
                 <ul class="menu__list">
                     <li class="menu__item">
@@ -200,7 +216,7 @@
             </div>
 
             <!-- Poissons -->
-            <div class="menu__category" data-fade>
+            <div class="menu__category" data-fade data-cascade=".menu__item">
                 <h3 class="menu__category-title">Poissons</h3>
                 <ul class="menu__list">
                     <li class="menu__item">
@@ -241,7 +257,7 @@
             </div>
 
             <!-- Viandes -->
-            <div class="menu__category" data-fade>
+            <div class="menu__category" data-fade data-cascade=".menu__item">
                 <h3 class="menu__category-title">Viandes</h3>
                 <ul class="menu__list">
                     <li class="menu__item">
@@ -283,7 +299,7 @@
             </div>
 
             <!-- Pâtes -->
-            <div class="menu__category" data-fade>
+            <div class="menu__category" data-fade data-cascade=".menu__item">
                 <h3 class="menu__category-title">Pâtes</h3>
                 <ul class="menu__list">
                     <li class="menu__item">
@@ -303,7 +319,7 @@
             </div>
 
             <!-- Garnitures -->
-            <div class="menu__category" data-fade>
+            <div class="menu__category" data-fade data-cascade=".menu__item">
                 <h3 class="menu__category-title">Garnitures</h3>
                 <ul class="menu__list">
                     <li class="menu__item">
@@ -334,7 +350,7 @@
             </div>
 
             <!-- Menu Enfants -->
-            <div class="menu__category" data-fade>
+            <div class="menu__category" data-fade data-cascade=".menu__item">
                 <h3 class="menu__category-title">Menu enfants</h3>
                 <ul class="menu__list menu__list--simple">
                     <li class="menu__item">
@@ -425,7 +441,7 @@
                 </div>
                 <div class="footer__col">
                     <h4>Contact</h4>
-                    <a href="tel:+33400000000">+33 4 00 00 00 00</a>
+                    <a href="tel:+33768482868">07 68 48 28 68</a>
                     <a href="mailto:contact@bohobeach.fr">contact@bohobeach.fr</a>
                     <p>Plage de Cavalaire<br>83240 Cavalaire-sur-Mer</p>
                 </div>
@@ -443,6 +459,6 @@
 
     <!-- ===== SCRIPTS ===== -->
     <script src="assets/js/smooth-scroll.js"></script>
-    <script src="assets/js/restaurant.js"></script>
+    <script src="assets/js/common.js"></script>
 </body>
 </html>

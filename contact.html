@@ -34,10 +34,16 @@
 
     <!-- ===== MENU MOBILE ===== -->
     <div class="mobile-menu" id="mobileMenu">
-        <a href="index.html" class="mobile-menu__link">Accueil</a>
-        <a href="restaurant.html" class="mobile-menu__link">Restaurant</a>
-        <a href="plage.html" class="mobile-menu__link">Plage</a>
-        <a href="contact.html" class="mobile-menu__link">Contact</a>
+        <div class="mobile-menu__inner">
+            <div class="mobile-menu__row"><span class="mobile-menu__num">01</span><a href="index.html" class="mobile-menu__link">Accueil</a></div>
+            <div class="mobile-menu__row"><span class="mobile-menu__num">02</span><a href="restaurant.html" class="mobile-menu__link">Restaurant</a></div>
+            <div class="mobile-menu__row"><span class="mobile-menu__num">03</span><a href="plage.html" class="mobile-menu__link">Plage</a></div>
+            <div class="mobile-menu__row"><span class="mobile-menu__num">04</span><a href="contact.html" class="mobile-menu__link">Contact</a></div>
+        </div>
+        <div class="mobile-menu__foot">
+            <a href="tel:+33768482868">07 68 48 28 68</a>
+            <span>Allée des Anthémis &middot; 83240 Cavalaire-sur-Mer</span>
+        </div>
     </div>
 
     <!-- ===== HERO PAGE ===== -->
@@ -59,7 +65,7 @@
                 <h2 class="h2 h2--center" data-split>Comment nous <em>contacter</em></h2>
             </div>
 
-            <div class="contact-info__grid">
+            <div class="contact-info__grid" data-cascade=".contact-card">
                 <a href="tel:+33768482868" class="contact-card contact-card--featured" data-fade>
                     <div class="contact-card__icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
@@ -115,14 +121,14 @@
         <div class="container">
             <div class="grid">
                 <div class="grid__text" data-fade>
-                    <p class="eyebrow">Venir nous voir</p>
+                    <p class="section-mark"><span class="section-mark__num">01</span><span class="section-mark__line"></span><span class="section-mark__label">Venir nous voir</span></p>
                     <h2 class="h2" data-split>Une parenthèse à <em>2 pas</em> de Saint-Tropez</h2>
                     <p class="lead">Nichés sur la plage de Cavalaire, à quelques minutes de Ramatuelle et Saint-Tropez, nous sommes facilement accessibles en voiture comme en bateau.</p>
                     <p>Parking à proximité, accès direct depuis la plage. Privatisation possible pour vos événements privés ou professionnels.</p>
                     <a href="tel:+33768482868" class="link-arrow">07 68 48 28 68 <span>&rarr;</span></a>
                 </div>
                 <div class="grid__media" data-fade>
-                    <img src="assets/img/cocktail-mer.webp" alt="Cocktail face à la mer">
+                    <img src="assets/img/cocktail-mer.webp" alt="Cocktail face à la mer" loading="lazy">
                 </div>
             </div>
         </div>
@@ -132,11 +138,16 @@
     <section class="section">
         <div class="container">
             <div class="grid grid--reverse">
-                <div class="grid__media" data-fade>
-                    <img src="assets/img/huile-olive.webp" alt="Huile d'olive Boho Beach">
+                <div class="compose" data-fade>
+                    <div class="compose__main">
+                        <img src="assets/img/huile-olive.webp" alt="Huile d'olive Boho Beach" loading="lazy">
+                    </div>
+                    <div class="compose__float compose__float--bl">
+                        <img src="assets/img/staff-tshirts.webp" alt="L'équipe Boho Beach" loading="lazy">
+                    </div>
                 </div>
                 <div class="grid__text" data-fade>
-                    <p class="eyebrow">Privatisation</p>
+                    <p class="section-mark"><span class="section-mark__num">02</span><span class="section-mark__line"></span><span class="section-mark__label">Privatisation</span></p>
                     <h2 class="h2" data-split>Un lieu <em>unique</em> pour vos événements</h2>
                     <p class="lead">Anniversaire, mariage, événement professionnel, séminaire : le Boho Beach se privatise pour faire de votre moment un souvenir inoubliable.</p>
                     <p>Notre équipe vous accompagne dans l'organisation de A à Z. Contactez-nous pour étudier votre projet.</p>
@@ -200,6 +211,6 @@
 
     <!-- ===== SCRIPTS ===== -->
     <script src="assets/js/smooth-scroll.js"></script>
-    <script src="assets/js/contact.js"></script>
+    <script src="assets/js/common.js"></script>
 </body>
 </html>

@@ -1,6 +1,9 @@
 /* ============================================
    BOHO BEACH — MAIN.JS (accueil)
-   Vanilla JS — aucune librairie externe
+   Vanilla JS — aucune librairie externe.
+   Gère le préloadeur, le hero vidéo/particules et les
+   interactions propres à la page d'accueil. Le reste des
+   comportements partagés vient de common.js (Boho.initCommon).
    ============================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -270,18 +273,17 @@ document.addEventListener('DOMContentLoaded', () => {
        HERO — animation d'entrée
        ============================================ */
     function playHero() {
-        const heroBg = document.querySelector('.hero__bg');
+        const heroMediaLayers = document.querySelectorAll('.hero__video, .hero__poster');
         const heroEyebrow = document.querySelector('.hero__eyebrow');
         const heroLines = document.querySelectorAll('.hero__line-inner');
         const heroSub = document.querySelector('.hero__sub');
         const heroCta = document.querySelector('.hero__cta');
         const heroScroll = document.querySelector('.hero__scroll');
 
-        // BG zoom out
-        if (heroBg) {
-            heroBg.style.transition = 'transform 2.5s cubic-bezier(0.2, 0, 0.2, 1)';
-            heroBg.style.transform = 'scale(1)';
-        }
+        heroMediaLayers.forEach(layer => {
+            layer.style.transition = 'transform 2.5s cubic-bezier(0.2, 0, 0.2, 1)';
+            layer.style.transform = 'scale(1)';
+        });
 
         setTimeout(() => {
             if (heroEyebrow) {
@@ -295,7 +297,7 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
                 line.style.transition = 'transform 1.2s cubic-bezier(0.2, 0, 0.2, 1)';
                 line.style.transform = 'translateY(0)';
-            }, 700 + i * 200);
+            }, 700 + i * 180);
         });
 
         setTimeout(() => {
@@ -310,108 +312,88 @@ document.addEventListener('DOMContentLoaded', () => {
                 heroCta.style.transition = 'opacity 0.9s ease';
                 heroCta.style.opacity = '1';
             }
-        }, 1800);
+        }, 1750);
 
         setTimeout(() => {
             if (heroScroll) {
                 heroScroll.style.transition = 'opacity 0.8s ease';
                 heroScroll.style.opacity = '1';
             }
-        }, 2100);
+        }, 2000);
     }
 
     /* ============================================
-       INIT ALL — Animations scroll & interactions
+       INIT ALL — comportements partagés + spécifiques accueil
        ============================================ */
     function initAll() {
-        splitText();
-        revealOnScroll();
-        revealImages();
-        parallaxHeroBg();
-        magneticButtons();
-        headerOnScroll();
-        burgerMenu();
-        footerYear();
+        window.Boho.initCommon();
+        heroVideoSetup();
+        heroParallax();
+        heroParticles();
+        initGallery();
     }
 
-    /* ===== SPLIT TEXT (mot par mot, gère em) ===== */
-    function splitText() {
-        document.querySelectorAll('[data-split]').forEach(el => {
-            const html = el.innerHTML;
-            // On split en préservant les <em>...</em>
-            // Pattern: soit un <em>mot</em>, soit un mot simple
-            const parts = html.match(/<em>[^<]+<\/em>|[^\s]+/g) || [];
-
-            el.innerHTML = parts.map(part => {
-                if (part.startsWith('<em>')) {
-                    const inner = part.replace(/<\/?em>/g, '');
-                    return `<span class="split-word"><span class="split-word-inner"><em>${inner}</em></span></span>`;
-                }
-                return `<span class="split-word"><span class="split-word-inner">${part}</span></span>`;
-            }).join(' ');
-        });
-    }
-
-    /* ===== REVEAL AU SCROLL ===== */
-    function revealOnScroll() {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-
-                    // Animer les mots si data-split
-                    if (entry.target.matches('[data-split]') || entry.target.querySelector('[data-split]')) {
-                        const splitContainer = entry.target.matches('[data-split]') ? entry.target : entry.target.querySelector('[data-split]');
-                        if (splitContainer) {
-                            const words = splitContainer.querySelectorAll('.split-word-inner');
-                            words.forEach((w, i) => {
-                                setTimeout(() => {
-                                    w.classList.add('is-visible');
-                                }, i * 50);
-                            });
-                        }
-                    }
-
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.15, rootMargin: '0px 0px -80px 0px' });
-
-        document.querySelectorAll('[data-fade]').forEach(el => observer.observe(el));
-        document.querySelectorAll('[data-split]').forEach(el => observer.observe(el));
-    }
-
-    /* ===== REVEAL IMAGES (rideau crème) ===== */
-    function revealImages() {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-revealed');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
-
-        document.querySelectorAll('.grid__media').forEach(el => observer.observe(el));
-    }
-
-    /* ===== PARALLAX HERO BG ===== */
-    function parallaxHeroBg() {
-        const heroBg = document.querySelector('.hero__bg');
+    /* ===== HERO VIDÉO — lecture, secours image, respect du mouvement réduit ===== */
+    function heroVideoSetup() {
         const hero = document.querySelector('.hero');
-        if (!heroBg || !hero) return;
+        const video = document.querySelector('.hero__video');
+        if (!hero || !video) return;
 
-        let ticking = false;
-
-        function update() {
-            const rect = hero.getBoundingClientRect();
-            const scrolled = -rect.top;
-            const progress = scrolled / rect.height;
-            const translate = progress * 80;
-            heroBg.style.transform = `translateY(${translate}px) scale(1)`;
-            ticking = false;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) {
+            hero.classList.add('hero--no-video');
+            return;
         }
 
+        let settled = false;
+        const fallbackToPoster = () => {
+            if (settled) return;
+            settled = true;
+            hero.classList.add('hero--no-video');
+        };
+        const confirmVideo = () => { settled = true; };
+
+        video.addEventListener('error', fallbackToPoster);
+        video.addEventListener('playing', confirmVideo);
+        video.addEventListener('loadeddata', confirmVideo);
+
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(fallbackToPoster);
+        }
+
+        // Filet de sécurité : si aucune image n'est décodée après un délai
+        // raisonnable (réseau lent, flux bloqué, serveur sans support des
+        // requêtes Range...), on bascule sur l'image de secours plutôt que
+        // de laisser un hero vide.
+        setTimeout(() => {
+            if (!settled && video.readyState < 2) fallbackToPoster();
+        }, 3500);
+
+        // Coupe la vidéo hors écran pour économiser batterie/CPU
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) video.play().catch(() => {});
+                else video.pause();
+            });
+        }, { threshold: 0.05 });
+        io.observe(hero);
+    }
+
+    /* ===== PARALLAX HERO MEDIA ===== */
+    function heroParallax() {
+        const heroMedia = document.querySelector('.hero__media');
+        const hero = document.querySelector('.hero');
+        if (!heroMedia || !hero) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        let ticking = false;
+        function update() {
+            const rect = hero.getBoundingClientRect();
+            const progress = Math.max(0, -rect.top) / rect.height;
+            heroMedia.style.transform = `translateY(${progress * 80}px)`;
+            ticking = false;
+        }
         window.addEventListener('scroll', () => {
             if (!ticking && hero.getBoundingClientRect().bottom > 0) {
                 requestAnimationFrame(update);
@@ -420,53 +402,115 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { passive: true });
     }
 
-    /* ===== BOUTONS MAGNÉTIQUES ===== */
-    function magneticButtons() {
-        const buttons = document.querySelectorAll('.btn');
-        buttons.forEach(btn => {
-            btn.addEventListener('mousemove', (e) => {
-                const rect = btn.getBoundingClientRect();
-                const x = e.clientX - rect.left - rect.width / 2;
-                const y = e.clientY - rect.top - rect.height / 2;
-                btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+    /* ===== PARTICULES AMBIANTES DU HERO =====
+       Poussière de lumière très discrète — profondeur légère,
+       coupée hors-écran et sur mouvement réduit / très petit écran. */
+    function heroParticles() {
+        const canvas = document.getElementById('heroParticles');
+        const hero = document.querySelector('.hero');
+        if (!canvas || !hero) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            canvas.remove();
+            return;
+        }
+
+        const ctx = canvas.getContext('2d');
+        const isSmall = window.innerWidth <= 700;
+        const COUNT = isSmall ? 16 : 42;
+        let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        let W = 0, H = 0, particles = [], rafId = null, running = false;
+
+        function resize() {
+            W = hero.clientWidth; H = hero.clientHeight;
+            canvas.width = W * dpr; canvas.height = H * dpr;
+            canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function seed() {
+            particles = Array.from({ length: COUNT }, () => ({
+                x: Math.random() * W,
+                y: Math.random() * H,
+                r: 0.6 + Math.random() * 1.6,
+                speed: 6 + Math.random() * 14,
+                drift: (Math.random() - 0.5) * 8,
+                alpha: 0.15 + Math.random() * 0.4,
+                phase: Math.random() * Math.PI * 2
+            }));
+        }
+
+        function tick(t) {
+            ctx.clearRect(0, 0, W, H);
+            particles.forEach(p => {
+                const y = ((p.y - (t / 1000) * p.speed) % (H + 20) + (H + 20)) % (H + 20) - 10;
+                const x = p.x + Math.sin(t / 1400 + p.phase) * p.drift;
+                const flicker = 0.6 + 0.4 * Math.sin(t / 900 + p.phase * 3);
+                ctx.beginPath();
+                ctx.fillStyle = `rgba(255, 240, 210, ${(p.alpha * flicker).toFixed(3)})`;
+                ctx.arc(x, y, p.r, 0, Math.PI * 2);
+                ctx.fill();
             });
-            btn.addEventListener('mouseleave', () => {
-                btn.style.transform = 'translate(0, 0)';
+            if (running) rafId = requestAnimationFrame(tick);
+        }
+
+        resize();
+        seed();
+        window.addEventListener('resize', () => { resize(); seed(); });
+
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !running) {
+                    running = true;
+                    rafId = requestAnimationFrame(tick);
+                } else if (!entry.isIntersecting && running) {
+                    running = false;
+                    cancelAnimationFrame(rafId);
+                }
             });
-        });
+        }, { threshold: 0.05 });
+        io.observe(hero);
     }
 
-    /* ===== HEADER AU SCROLL ===== */
-    function headerOnScroll() {
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 60) header.classList.add('scrolled');
-            else header.classList.remove('scrolled');
-        }, { passive: true });
-    }
+    /* ===== GALERIE — défilement horizontal, glisser à la souris + boutons ===== */
+    function initGallery() {
+        const track = document.querySelector('.gallery-track');
+        if (!track) return;
 
-    /* ===== BURGER MENU ===== */
-    function burgerMenu() {
-        const burger = document.getElementById('burger');
-        const mobileMenu = document.getElementById('mobileMenu');
-        if (!burger || !mobileMenu) return;
+        const cardGap = 20;
+        function cardWidth() {
+            const item = track.querySelector('.gallery-item');
+            return item ? item.getBoundingClientRect().width + cardGap : 320;
+        }
 
-        burger.addEventListener('click', () => {
-            burger.classList.toggle('active');
-            mobileMenu.classList.toggle('active');
-            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
-        });
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                burger.classList.remove('active');
-                mobileMenu.classList.remove('active');
-                document.body.style.overflow = '';
+        document.querySelectorAll('.gallery__nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const dir = btn.dataset.dir === 'prev' ? -1 : 1;
+                track.scrollBy({ left: dir * cardWidth(), behavior: 'smooth' });
             });
         });
-    }
 
-    /* ===== FOOTER YEAR ===== */
-    function footerYear() {
-        const y = document.getElementById('year');
-        if (y) y.textContent = new Date().getFullYear();
+        // Glisser à la souris (desktop) — le tactile garde le scroll natif
+        let isDown = false, startX = 0, startScroll = 0, moved = false;
+        track.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'touch') return;
+            isDown = true; moved = false;
+            startX = e.clientX;
+            startScroll = track.scrollLeft;
+            track.classList.add('is-dragging');
+        });
+        window.addEventListener('pointermove', (e) => {
+            if (!isDown) return;
+            const dx = e.clientX - startX;
+            if (Math.abs(dx) > 4) moved = true;
+            track.scrollLeft = startScroll - dx;
+        });
+        window.addEventListener('pointerup', () => {
+            isDown = false;
+            track.classList.remove('is-dragging');
+        });
+        // Empêche le clic-fantôme sur une image après un glisser
+        track.addEventListener('click', (e) => {
+            if (moved) { e.preventDefault(); e.stopPropagation(); }
+        }, true);
     }
 });

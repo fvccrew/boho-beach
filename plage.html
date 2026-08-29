@@ -34,10 +34,16 @@
 
     <!-- ===== MENU MOBILE ===== -->
     <div class="mobile-menu" id="mobileMenu">
-        <a href="index.html" class="mobile-menu__link">Accueil</a>
-        <a href="restaurant.html" class="mobile-menu__link">Restaurant</a>
-        <a href="plage.html" class="mobile-menu__link">Plage</a>
-        <a href="contact.html" class="mobile-menu__link">Contact</a>
+        <div class="mobile-menu__inner">
+            <div class="mobile-menu__row"><span class="mobile-menu__num">01</span><a href="index.html" class="mobile-menu__link">Accueil</a></div>
+            <div class="mobile-menu__row"><span class="mobile-menu__num">02</span><a href="restaurant.html" class="mobile-menu__link">Restaurant</a></div>
+            <div class="mobile-menu__row"><span class="mobile-menu__num">03</span><a href="plage.html" class="mobile-menu__link">Plage</a></div>
+            <div class="mobile-menu__row"><span class="mobile-menu__num">04</span><a href="contact.html" class="mobile-menu__link">Contact</a></div>
+        </div>
+        <div class="mobile-menu__foot">
+            <a href="tel:+33768482868">07 68 48 28 68</a>
+            <span>Allée des Anthémis &middot; 83240 Cavalaire-sur-Mer</span>
+        </div>
     </div>
 
     <!-- ===== HERO PAGE ===== -->
@@ -59,13 +65,18 @@
         <div class="container">
             <div class="grid">
                 <div class="grid__text" data-fade>
-                    <p class="eyebrow">L'invitation</p>
+                    <p class="section-mark"><span class="section-mark__num">01</span><span class="section-mark__line"></span><span class="section-mark__label">L'invitation</span></p>
                     <h2 class="h2" data-split>Un instant <em>suspendu</em></h2>
                     <p class="lead">Ici, le temps ralentit. Le bruit de la ville s'efface au profit du chant des cigales, du clapotis des vagues et du vent qui caresse les pins.</p>
                     <p>Posez votre sac, ôtez vos chaussures, et laissez-vous porter. Au Boho Beach, on ne fait pas que venir : on s'autorise enfin à ne rien faire.</p>
                 </div>
-                <div class="grid__media" data-fade>
-                    <img src="assets/img/transat-parasol.webp" alt="Transat sous parasol blanc face à la Méditerranée">
+                <div class="compose" data-fade>
+                    <div class="compose__main">
+                        <img src="assets/img/transat-parasol.webp" alt="Transat sous parasol blanc face à la Méditerranée" loading="lazy">
+                    </div>
+                    <div class="compose__float compose__float--br">
+                        <img src="assets/img/plage-transats.webp" alt="Rangée de transats et parasols blancs sur la plage" loading="lazy">
+                    </div>
                 </div>
             </div>
         </div>
@@ -76,10 +87,10 @@
         <div class="container">
             <div class="grid grid--reverse">
                 <div class="grid__media" data-fade>
-                    <img src="assets/img/table-vue-mer.webp" alt="Table dressée face à la mer sous lustre tressé">
+                    <img src="assets/img/table-vue-mer.webp" alt="Table dressée face à la mer sous lustre tressé" loading="lazy">
                 </div>
                 <div class="grid__text" data-fade>
-                    <p class="eyebrow">L'expérience</p>
+                    <p class="section-mark"><span class="section-mark__num">02</span><span class="section-mark__line"></span><span class="section-mark__label">L'expérience</span></p>
                     <h2 class="h2" data-split>Une journée <em>les pieds dans l'eau</em></h2>
                     <p class="lead">Imaginez : un déjeuner en bord de mer, les doigts de pieds dans le sable, une carafe de rosé bien frais, le soleil qui filtre à travers les lustres en fibres tressées.</p>
                     <p>À midi, la table se dresse face à l'horizon. L'après-midi, vous regagnez votre transat. Le soir venu, les bougies s'allument et la mer prend des reflets dorés. Tout simplement.</p>
@@ -93,13 +104,18 @@
         <div class="container">
             <div class="grid">
                 <div class="grid__text" data-fade>
-                    <p class="eyebrow">L'âme du lieu</p>
+                    <p class="section-mark"><span class="section-mark__num">03</span><span class="section-mark__line"></span><span class="section-mark__label">L'âme du lieu</span></p>
                     <h2 class="h2" data-split>Un esprit, une <em>signature</em></h2>
                     <p class="lead">Bois flotté, lin naturel, céramiques artisanales, lumières chaudes : chaque détail est pensé pour cultiver cette atmosphère unique, à la fois élégante et nonchalante.</p>
                     <p>Le Boho Beach n'est pas juste une plage. C'est un état d'esprit. Une manière de vivre l'été comme on le rêve, sans artifice, juste vrai.</p>
                 </div>
-                <div class="grid__media" data-fade>
-                    <img src="assets/img/olivier-mer.webp" alt="Vue de la mer entre les oliviers">
+                <div class="compose" data-fade>
+                    <div class="compose__main">
+                        <img src="assets/img/olivier-mer.webp" alt="Vue de la mer entre les oliviers" loading="lazy">
+                    </div>
+                    <div class="compose__float compose__float--bl">
+                        <img src="assets/img/enseigne-boho.webp" alt="Enseigne lumineuse Boho Beach" loading="lazy">
+                    </div>
                 </div>
             </div>
         </div>
@@ -109,11 +125,11 @@
     <section class="infos">
         <div class="container">
             <div class="infos__head" data-fade>
-                <p class="eyebrow">Bon à savoir</p>
+                <p class="section-mark section-mark--center"><span class="section-mark__num">04</span><span class="section-mark__line"></span><span class="section-mark__label">Bon à savoir</span></p>
                 <h2 class="h2 h2--center" data-split>Préparez votre <em>venue</em></h2>
             </div>
 
-            <div class="infos__grid">
+            <div class="infos__grid" data-cascade=".info-card">
                 <div class="info-card" data-fade>
                     <div class="info-card__icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
@@ -178,7 +194,7 @@
                 </div>
                 <div class="footer__col">
                     <h4>Contact</h4>
-                    <a href="tel:+33400000000">+33 4 00 00 00 00</a>
+                    <a href="tel:+33768482868">07 68 48 28 68</a>
                     <a href="mailto:contact@bohobeach.fr">contact@bohobeach.fr</a>
                     <p>Plage de Cavalaire<br>83240 Cavalaire-sur-Mer</p>
                 </div>
@@ -196,6 +212,6 @@
 
     <!-- ===== SCRIPTS ===== -->
     <script src="assets/js/smooth-scroll.js"></script>
-    <script src="assets/js/plage.js"></script>
+    <script src="assets/js/common.js"></script>
 </body>
 </html>
